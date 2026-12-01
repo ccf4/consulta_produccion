@@ -1008,6 +1008,23 @@ html body #secRow>#clCard:not([style*="none"]){margin-top:0!important;border-top
 :root[data-theme=dark] #ag .st.ag-st:has(+ .ag-card:not([style*="none"])) span[id$="Badges"]>span>span{border-color:rgba(255,255,255,.08)!important;background:rgba(255,255,255,.06)!important}
 #td .td-tag:not(.pe),#ag .td-tag:not(.pe){background:#ecfdf5!important;color:#047857!important;box-shadow:inset 0 0 0 1px #6ee7b7}
 :root[data-theme=dark] #td .td-tag:not(.pe),:root[data-theme=dark] #ag .td-tag:not(.pe){background:rgba(52,211,153,.16)!important;color:#34d399!important;box-shadow:inset 0 0 0 1px rgba(52,211,153,.6)}
+@media(max-width:640px){
+html body #secRow>.st.st:not(.t-sk):not(#clBar){grid-column:span 6!important;height:94px!important;min-height:0!important;box-sizing:border-box;overflow:hidden;position:relative}
+html body #secRow>.st.st:not(.t-sk):not(#clBar)>.tface{position:static;height:100%;box-sizing:border-box;padding:0 10px 0!important;overflow-y:auto;overflow-x:hidden;min-height:0;display:block!important;scrollbar-width:thin;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:inherit}
+html body #secRow>.st>.tface::-webkit-scrollbar{width:3px}html body #secRow>.st>.tface::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+html body #secRow .tface .tn{position:sticky;top:0;z-index:2;background:inherit;padding:9px 26px 5px 0;margin:0;gap:6px}
+html body #secRow .tface .tn i{font-size:9.5px;line-height:1.15}
+html body #secRow .tface .tc{min-height:0;margin-top:0;overflow:visible;align-content:flex-start;align-items:flex-start;gap:4px 8px}
+html body #secRow .tface .tc>span{flex:none}
+html body #secRow .tface .tchev{top:9px;right:9px;z-index:3}html body #secRow .t-rp .tface .tn{padding-right:36px}html body #secRow .t-rp .tn .kx{margin-left:2px}
+html body #secRow>#proxTile .tx{font-size:10.5px;margin-top:4px}
+html body #secRow>#proxTile .tchev .tmt{display:none}
+html body #secRow .tface .tx.tm{margin-top:4px;justify-content:flex-start;text-align:left}
+html body #secRow .tface>:last-child{margin-bottom:8px}
+}
+@media(max-width:640px){
+html body #secRow>.st.more>.tface{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),rgba(0,0,0,.25) 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),rgba(0,0,0,.25) 100%)}
+}
 </style>
 </head>
 <body>
@@ -1728,7 +1745,7 @@ function renderTotTile(){
   et.innerHTML='<div class="tface"><div class="tn"><b>'+nEnt+'</b><i>ENTREGADAS \u00daLTIMOS 7 D\u00cdAS</i></div><div class="ech">'+((document.getElementById('clBadges')||{}).innerHTML||'')+'</div><svg class="ecv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>';
   var clc=document.getElementById('clCard');
   var bar=document.querySelector('#extraSecs>.st')||document.getElementById('clBar'),hc=document.getElementById('hoyCard');
-  if(clc&&bar&&hc&&bar.parentNode!==row){bar.id='clBar';bar.classList.remove('st');bar.removeAttribute('onmouseenter');bar.removeAttribute('onmouseleave');bar.style.marginTop='';row.insertBefore(bar,hc.nextSibling);row.insertBefore(clc,bar.nextSibling);clc.style.display='none';clc.style.marginTop='8px';var _l=document.getElementById('clLabel'),_c=document.getElementById('clChevron');if(_l)_l.textContent='Ver detalle';if(_c)_c.style.transform='rotate(0deg)';var _t=bar.querySelector('.sum-ttl');if(_t)_t.textContent='Entregadas \u00faltimos 7 d\u00edas';}
+  if(clc&&bar&&hc&&bar.parentNode!==row){bar.id='clBar';bar.classList.remove('st');bar.removeAttribute('onmouseenter');bar.removeAttribute('onmouseleave');bar.style.marginTop='';var _sk=document.getElementById('skCard')||hc;row.insertBefore(bar,_sk.nextSibling);row.insertBefore(clc,bar.nextSibling);clc.style.display='none';clc.style.marginTop='8px';var _l=document.getElementById('clLabel'),_c=document.getElementById('clChevron');if(_l)_l.textContent='Ver detalle';if(_c)_c.style.transform='rotate(0deg)';var _t=bar.querySelector('.sum-ttl');if(_t)_t.textContent='Entregadas \u00faltimos 7 d\u00edas';}
   
   et.classList.toggle('on',!!clc&&clc.style.display!=='none');
   try{applySrchHide();}catch(e){}
@@ -1787,7 +1804,16 @@ function fitTiles(){
     over.forEach(function(x){x.classList.add('fh');});
   });
 }
-window.addEventListener('resize',function(){try{renderTiles();fitTiles();syncChevrons();}catch(e){}});
+function tileMore(){
+  document.querySelectorAll('#secRow>.st:not(.t-sk)').forEach(function(t){
+    var f=t.querySelector('.tface');if(!f)return;
+    if(!f._mo){f._mo=1;f.addEventListener('scroll',tileMore,{passive:true});try{new MutationObserver(function(){tileMore();}).observe(t,{attributes:true,attributeFilter:['class']});}catch(e){}}
+    var m=window.innerWidth<=640&&f.scrollHeight-f.clientHeight>3&&f.scrollTop+f.clientHeight<f.scrollHeight-3;
+    if(m)t.style.setProperty('--tbg',getComputedStyle(t).backgroundColor);
+    t.classList.toggle('more',!!m);
+  });
+}
+window.addEventListener('resize',function(){try{renderTiles();fitTiles();syncChevrons();}catch(e){}});window.addEventListener('resize',function(){try{tileMore();}catch(e){}});
 function revealCard(card,force){
   // al abrir una seccion: solo si no queda completa a la vista, se recorre para centrarla en pantalla
   setTimeout(function(){
@@ -2664,7 +2690,7 @@ function renderSemana(T){
   renderHoy(T,src);
   if(!hideSinAsig)renderAgenda(T,src);
   mostrarSeccion('lcBadges','loCard',late.length>0);mostrarSeccion('rpBadges','rpCard',mnetWarn.length>0);mostrarSeccion('skBadges','skCard',skList.length>0);
-  renderTiles();fitTiles();
+  renderTiles();fitTiles();setTimeout(function(){try{tileMore();}catch(e){}},60);
   window._searchOpen=function(){var q=((document.getElementById('searchBox')||{}).value||'').trim();
     if(!q){   // se borro la busqueda: cada seccion vuelve a como estaba antes de buscar
       if(_srchSnap){var sn=_srchSnap;_srchSnap=null;_SRCH_SEC.forEach(function(c){var e=document.getElementById(c[0]);if(!e||sn[c[0]]===undefined)return;var on=e.style.display!=='none';if(sn[c[0]]&&!on)abrirSeccion(c[0],c[1],c[2]);else if(!sn[c[0]]&&on)cerrarSeccion(c[0],c[1],c[2]);});}
