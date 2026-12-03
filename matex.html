@@ -168,7 +168,7 @@ html body #secRow>.card{grid-column:1/-1!important}#loCard>.sec-h,#rpCard>.sec-h
 .ws-area{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
 .ws-cant{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;}
 .ws-sub{font-size:11px;color:var(--muted);}
-.cs-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--muted);margin:2px 0 4px;align-items:center}
+.cs-lg{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted);margin:2px 0 6px;align-items:stretch}.cs-lr{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.cs-lr>.cs-lt{min-width:128px}
 .cs-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.cs-lg b{color:var(--text)}.cs-hint{margin-left:auto;font-style:italic}
 .cx0{background:#bbf7d0}.cx1{background:#fde68a}.cx2{background:#fdba74}.cx3{background:#ea580c}.cxn{background:#e5e7eb}
 .cs-sq span.cxv{box-shadow:0 0 0 2px #dc2626}
@@ -923,7 +923,6 @@ html.agOn .wknav,html.agOn .wknav+.card,html.agOn #weekDots{display:none!importa
 /* nueva fila de resumen: Total · Por entregar hoy · Vencidas · Proximas entregas; reprogramadas y stock pasan a marcas (siguen abriendo su detalle) */
 #secRow>.st.t-sk{display:none!important}
 #secRow>#proxTile{order:1;cursor:pointer}
-#proxTile .tn b{color:var(--accent)}
 #marksRow{grid-column:1/-1;order:2;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #marksRow .mk{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:4px 11px;font-size:12px;cursor:pointer;color:var(--text)}
 #marksRow .mk b{font-size:13px}#marksRow .mk small{font-size:10.5px;color:var(--muted)}
@@ -1026,6 +1025,13 @@ html body #secRow .tface>:last-child{margin-bottom:8px}
 html body #secRow>.st.more>.tface{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),rgba(0,0,0,.25) 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),rgba(0,0,0,.25) 100%)}
 }
 .vfb{transition:opacity .15s}html:has(.vfb.active) .vfb:not(.active){opacity:.45}html:has(.vfb.active) .vfb:not(.active):hover{opacity:.85}
+.cs-hd{order:0}.cs-ft{order:1;border:0!important;padding:0!important;color:var(--muted)}.cs-sq{order:2}
+.cs-n{font-size:11px!important;font-weight:600!important;color:var(--muted)}
+.cs-ft .cs-big{display:flex;align-items:baseline;gap:6px}.cs-ft .cs-big b{font-size:16px;font-weight:800;line-height:1;color:var(--text)}.cs-ft .cs-big span{font-size:10.5px;color:var(--muted)}
+.cs-bar{height:7px;border-radius:4px;background:#e5e7eb;overflow:hidden;margin-top:7px}.cs-bar i{display:block;height:100%;background:#dc2626}
+.cs-vt{font-size:10.5px;margin-top:4px;color:var(--muted)}.cs-vt.on{color:#b91c1c;font-weight:700}
+:root[data-theme=dark] .cs-bar{background:rgba(255,255,255,.12)}:root[data-theme=dark] .cs-vt.on{color:#f87171}
+@media(max-width:640px){.cs-lr>.cs-lt{min-width:100%}.cs-lr{gap:4px 8px}.cs-hint{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1083,8 +1089,7 @@ html body #secRow>.st.more>.tface{-webkit-mask-image:linear-gradient(to bottom,#
     </div>
   </div>
   <div class="view" id="view-todas">
-    <div class="st" id="ptBar" style="display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;overflow:hidden"><span class="wk-summary-title" style="flex-shrink:0"><span class="wk-tc"><span class="sum-lab">Pendiente por área y subárea</span><span id="tdCount" style="font-size:11px;color:var(--muted);font-weight:400"></span></span><span class="pz-wrap"><span class="pz-sep"></span><span class="pz-lab">piezas:</span></span></span><span id="ptBadges" style="display:flex;align-items:center;gap:16px;overflow-x:auto;flex:1;min-width:0;-webkit-overflow-scrolling:touch"></span></div>
-    <div class="card" id="tdCard" style="margin-top:8px;margin-bottom:12px"><div class="card-body" id="tdBody" style="padding:6px 12px 10px"></div></div>
+        <div class="card" id="tdCard" style="margin-top:8px;margin-bottom:12px"><div class="card-body" id="tdBody" style="padding:6px 12px 10px"></div></div>
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;align-items:center;">
       <span class="fl">Estado:</span>
       <div class="fb active" onclick="filterAll('all',this)">Todas</div>
@@ -2887,7 +2892,7 @@ function renderResumenAbiertas(d,aF){
     var ia=AO.indexOf(a.a),ib=AO.indexOf(b.a);if(ia<0)ia=99;if(ib<0)ib=99;if(ia!==ib)return ia-ib;
     var sa=SUB_ORD.indexOf(a.s),sb=SUB_ORD.indexOf(b.s);return (sa<0?99:sa)-(sb<0?99:sb);
   });
-  document.getElementById('tdCount').textContent=ids.size?' - '+nOrdP(ids.size):'';
+  var _tdc=document.getElementById('tdCount');if(_tdc)_tdc.textContent=ids.size?' - '+nOrdP(ids.size):'';
   (function(){
     var bd=document.getElementById('ptBadges');if(!bd)return;
     var areas={},ordA=[];
@@ -2969,15 +2974,16 @@ function renderResumenAbiertas(d,aF){
         sq+='<span class="cx'+(ak<0?'n':ak)+(i===0?' cxv':'')+'" data-ak="'+ak+'" data-op="'+op+'" data-pz="'+(r.p[i][op]||0)+'" data-tiph="'+tp+'" onclick="showDetail(\''+op+'\')"></span>';});
     });
     var pz=r.c.reduce(function(x,y){return x+y;},0),vN=r.o[0].size;
-    cas+='<div class="cs-tile'+(vN?' hasv':'')+'"><div class="cs-hd"><span class="cs-ic">'+subIcon(r.s,r.a)+'</span><span class="cs-nm">'+r.s+'</span><span class="cs-n">'+tot+'</span></div><div class="cs-sq">'+sq+'</div><div class="cs-ft">'+fmtNum(pz)+' pzas'+(vN?' \u00b7 <b>'+vN+' venc.</b>':'')+'</div></div>';
+    cas+='<div class="cs-tile'+(vN?' hasv':'')+'"><div class="cs-hd"><span class="cs-ic">'+subIcon(r.s,r.a)+'</span><span class="cs-nm">'+r.s+'</span><span class="cs-n">'+tot+' ord.</span></div><div class="cs-sq">'+sq+'</div><div class="cs-ft">'+csFt(pz,r.c[0]||0,vN)+'</div></div>';
   });
   cas+='</div>';
   var LB=[['0','\u2264 15 d'],['1','16\u201330 d'],['2','31\u201360 d'],['3','> 60 d']];
-  var leg='<div class="cs-lg"><span class="cs-lt">Antig\u00fcedad de la orden</span>'+LB.map(function(b){return '<span class="cs-chip" data-f="'+b[0]+'" onclick="resFilToggle(\''+b[0]+'\')"><i class="cx'+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'<span class="cs-chip" data-f="v" onclick="resFilToggle(\'v\')"><i class="cxv-k"></i>Vencida</span>'+(function(){var sel=window._todasAreas||{},o='<span class="cs-lt cs-ar-t" style="margin-left:6px">\u00c1rea</span>';['Disco','Aros','Telar','Varios','ALMC'].filter(function(a){return DATA.some(function(r){return r.AREA===a;});}).forEach(function(a){o+='<span class="cs-chip cs-ar'+(sel[a]?' on':'')+'" onclick="toggleTodasArea(\''+a+'\')" style="display:inline-flex;align-items:center">'+areaIcon(a,14)+'<span style="margin-left:4px">'+aLbl(a)+'</span></span>';});return o;})()+'<span class="cs-clr" onclick="resFilClear()">Quitar filtro</span><span class="cs-hint" id="csHint">1 casilla = 1 orden por sub\u00e1rea</span></div>';
+  var leg='<div class="cs-lg"><div class="cs-lr">'+(function(){var sel=window._todasAreas||{},o='<span class="cs-lt cs-ar-t">\u00c1rea</span>';['Disco','Aros','Telar','Varios','ALMC'].filter(function(a){return DATA.some(function(r){return r.AREA===a;});}).forEach(function(a){o+='<span class="cs-chip cs-ar'+(sel[a]?' on':'')+'" onclick="toggleTodasArea(\''+a+'\')" style="display:inline-flex;align-items:center">'+areaIcon(a,14)+'<span style="margin-left:4px">'+aLbl(a)+'</span></span>';});return o;})()+'<span class="cs-clr" onclick="resFilClear()">Quitar filtro</span><span class="cs-hint" id="csHint">1 casilla = 1 orden por sub\u00e1rea</span></div><div class="cs-lr"><span class="cs-lt">Antig\u00fcedad de la orden</span>'+LB.map(function(b){return '<span class="cs-chip" data-f="'+b[0]+'" onclick="resFilToggle(\''+b[0]+'\')"><i class="cx'+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'<span class="cs-chip" data-f="v" onclick="resFilToggle(\'v\')"><i class="cxv-k"></i>Vencida</span></div></div>';
   cas=cas.replace('@@LEG@@',leg);
   window._resTabla=h;window._resCas=cas;
   paintResumen();
 }
+function csFt(pz,vp,v){var pc=pz?Math.round(vp/pz*100):0;if(v&&pc<1)pc=1;return '<div class="cs-big"><b>'+fmtNum(pz)+'</b><span>pzas</span></div><div class="cs-bar"><i style="width:'+(v?pc:0)+'%"></i></div><div class="cs-vt'+(v?' on':'')+'">'+(v?fmtNum(vp)+' pzas vencidas ('+pc+'%)':'sin vencidas')+'</div>';}
 var _resFil={a:{},v:false};
 function resFilToggle(k){if(k==='v')_resFil.v=!_resFil.v;else _resFil.a[k]=!_resFil.a[k];applyResFil();renderTable();}
 function resFilClear(){_resFil={a:{},v:false};var ha=Object.keys(window._todasAreas||{}).some(function(k){return window._todasAreas[k];});if(ha){window._todasAreas={};renderTodasAreaBtns();renderTable();}else{applyResFil();renderTable();}}
@@ -2996,7 +3002,7 @@ function applyResFil(){
     t.classList.toggle('cs-gone',act&&!vis.length);
     if(act){
       var pz=0,v=0;vis.forEach(function(x){pz+=parseInt(x.getAttribute('data-pz'))||0;if(x.classList.contains('cxv'))v++;});
-      c.textContent=vis.length;f.innerHTML=fmtNum(pz)+' pzas'+(v?' \u00b7 <b>'+v+' venc.</b>':'');t.classList.toggle('hasv',v>0);
+      var vp=0;vis.forEach(function(x){if(x.classList.contains('cxv'))vp+=parseInt(x.getAttribute('data-pz'))||0;});c.textContent=vis.length+' ord.';f.innerHTML=csFt(pz,vp,v);t.classList.toggle('hasv',v>0);
     }else{c.textContent=c.getAttribute('data-o');f.innerHTML=f.getAttribute('data-o');t.classList.toggle('hasv',!!t.getAttribute('data-hv'));}
   });
   body.querySelectorAll('.cs-ah').forEach(function(h){
