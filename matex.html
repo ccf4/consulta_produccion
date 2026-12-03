@@ -913,7 +913,7 @@ html.agOn .wknav,html.agOn .wknav+.card,html.agOn #weekDots{display:none!importa
 #td .td-row.td-sp:has(.td-tag) .kx.kw{width:20px;gap:0;padding:0}#td .td-row.td-sp:has(.td-tag) .kx.kw .kt{display:none}
 }
 /* hover de una fila cuya OP tiene otra subarea: resaltado suave (el fuerte queda para el hover de las barras de resumen) */
-#td .td-row.hk2,#ag .td-row.hk2{background:rgba(99,102,241,.07);box-shadow:inset 0 0 0 1px rgba(99,102,241,.28);border-radius:6px}
+#td .td-row.hk2,#ag .td-row.hk2{background:rgba(99,102,241,.11);box-shadow:none!important;outline:none!important;border-radius:6px}
 /* caja de total (no se despliega): fondo gris claro, borde punteado y sin chevron; las demas cajas muestran con cuales se cruzan */
 @media(min-width:901px){#secRow{grid-template-columns:repeat(12,minmax(0,1fr))}#secRow>.st{grid-column:span 3}}
 #secRow>#totTile{order:0;background:var(--surface2)!important;border:1px dashed var(--border)!important;cursor:default;box-shadow:none!important}
@@ -1078,6 +1078,12 @@ html body #td .td-sub>.td-ico{grid-column:9!important}
 }
 html body #td .td-row.d .td-desc,html body #td .td-row.d .td-ped,html body #td .td-row.d .td-q small,html body #td .td-row.d .td-more{color:#047857!important}
 :root[data-theme=dark] body #td .td-row.d .td-desc,:root[data-theme=dark] body #td .td-row.d .td-ped,:root[data-theme=dark] body #td .td-row.d .td-q small,:root[data-theme=dark] body #td .td-row.d .td-more{color:#34d399!important}
+@media(min-width:901px){
+html body #ag .td-row{grid-template-columns:30px 112px 104px 132px 84px 90px minmax(0,1fr) 92px 26px!important}
+html body #ag .td-desc,html body #ag .td-row:not(:has(.td-era)) .td-desc{grid-column:7!important}
+html body #ag .td-ec{grid-column:8!important}
+html body #ag .td-sub>.td-ico{grid-column:9!important}
+}
 </style>
 </head>
 <body>
@@ -2891,7 +2897,7 @@ function renderSemana(T){
     }).join('');
     document.getElementById('clBadges').innerHTML=clItems?'<span style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap"><span style="display:flex;align-items:center;gap:6px;background:#dff3e7;border-radius:8px;padding:4px 8px;flex-shrink:0;color:var(--accent3)" title="Entregadas"><span style="display:flex;align-items:center;gap:16px;color:var(--text)">'+clItems+'</span></span></span>':'';
     document.getElementById('cl').innerHTML=clHtml;
-    document.getElementById('cl').classList.toggle('cl-srch',((document.getElementById('searchBox')||{}).value||'').trim()!==''||vflt.length>0);
+    document.getElementById('cl').classList.add('cl-srch');
     document.querySelectorAll('#cl>.cl-day').forEach(function(d){var l=d.firstElementChild,c=d.querySelector('.late-card');if(l&&c){c.setAttribute('data-d',l.textContent.trim());}});
   }
   if(hideSinAsig)updateNavHighlight(T,WS);
