@@ -1563,7 +1563,7 @@ function ac(a){return AC[a]||'#888';}
 function subIcon(sub,area){
   var s=normSub(sub)||sub||'';
   if(area==='Aros'&&(sub==='NUEVO'||s==='Nuevo'))s='Nuevo';
-  var aliases={'Tubulares':'Tubular','Ftubo':'Tubular','P.filtrante':'P.Filtrante','Placa filtrante':'P.Filtrante','Aro nuevo':'Nuevo','Armar':'Armar / Puntear','Armar / puntear':'Armar / Puntear','Puntear':'Armar / Puntear','ARILLOS':'Arillos','Arillos':'Arillos','MALLA':'Malla','Malla':'Malla','EMPAQUE':'Empaque','Empaque':'Empaque','BANDA':'Banda','Pack / dona':'Pack / Dona','RUMBA':'Rumba'};
+  var aliases={'Tubulares':'Tubular','Tubulares H':'Tubular','Ftubo':'Tubular','P.filtrante':'P.Filtrante','Placa filtrante':'P.Filtrante','Aro nuevo':'Nuevo','Armar':'Armar / Puntear','Armar / puntear':'Armar / Puntear','Puntear':'Armar / Puntear','ARILLOS':'Arillos','Arillos':'Arillos','MALLA':'Malla','Malla':'Malla','EMPAQUE':'Empaque','Empaque':'Empaque','BANDA':'Banda','Pack / dona':'Pack / Dona','RUMBA':'Rumba'};
   var sUp=s.toUpperCase();
   var key=(s==='Remallado'&&area==='Varios')?'Remallado Varios':
     (sUp.includes('MANUAL')&&sUp!=='MANUAL')?'Manual':
@@ -2325,7 +2325,7 @@ function buildGrid(WS,gridId,countId,sumId,badgesId){
     days.forEach(function(dayH,dhi){var isTH=dayH.toDateString()===T.toDateString(),isNW=dhi===days.length-1;html+='<div class="day-cell '+(isTH?'today':'')+(isNW?' next-week-col':'')+'" style="height:22px;min-height:22px;background:rgba(0,0,0,.04)"></div>';});
     html+='</div>';
     var areaOps=ops.filter(function(o2){return o2.AREA===area;});
-    var _subOrd2=['Disco','Pack','Manual','Oblongo/Manual','Riñon','Riñon/Manual','Oblongo','Tiras','Tapas','Armar','Tubular','Tubulares','Remallado','Empaque','Criba','Eliminador','Placa filtrante','Embolsados','Nuevo','Pack Rect / Manual'];
+    var _subOrd2=['Disco','Pack','Manual','Oblongo/Manual','Riñon','Riñon/Manual','Oblongo','Tiras','Tapas','Armar','Tubular','Tubulares H','Remallado','Empaque','Criba','Eliminador','Placa filtrante','Embolsados','Nuevo','Pack Rect / Manual'];
     var _allSubs2=[...new Set(RAW.filter(function(r){return weekOpSet&&weekOpSet.has(String(r.OP))&&r.AREA===area&&r.STATUS!=='T'&&r.STATUS!=='C';}).map(function(r){return normSub(r.SUBAREA);}).filter(Boolean))];
     var subareas=_subOrd2.filter(function(s){return _allSubs2.indexOf(s)>-1;}).concat(_allSubs2.filter(function(s){return _subOrd2.indexOf(s)===-1;}));
     subareas.forEach(function(subarea){
@@ -2441,7 +2441,7 @@ function buildGrid(WS,gridId,countId,sumId,badgesId){
   if(sumId&&document.getElementById(sumId))document.getElementById(sumId).innerHTML='';
 }
 
-var SUB_ORD=['Disco','Pack','Manual','Oblongo/Manual','Ri\u00f1on','Ri\u00f1on/Manual','Oblongo','Tiras','Tapas','Armar','Tubular','Tubulares','Remallado','Empaque','Criba','Eliminador','Placa filtrante','Embolsados','Nuevo','Pack Rect / Manual'];
+var SUB_ORD=['Disco','Pack','Manual','Oblongo/Manual','Ri\u00f1on','Ri\u00f1on/Manual','Oblongo','Tiras','Tapas','Armar','Tubular','Tubulares H','Remallado','Empaque','Criba','Eliminador','Placa filtrante','Embolsados','Nuevo','Pack Rect / Manual'];
 // Resumen (icono + piezas) de lo programado en una semana, con la misma regla de suma que la cuadrícula
 function weekBadgeList(WS){
   var WE=wkE(WS),T=today(),out=[];
@@ -2499,7 +2499,7 @@ function plSub(sub,area,n){
   var l=x.toLowerCase();
   if(n===1&&/s$/.test(l)&&!/^(tapas|tiras)$/.test(l)){var sg={'arillos':'arillo','embolsados':'embolsado'};if(sg[l])return sg[l];}
   if(n===1)return l;
-  var sp={'aro nuevo':'aros nuevos','placa filtrante':'placas filtrantes','p.filtrante':'placas filtrantes','riñon':'riñones','tubular':'tubulares','eliminador':'eliminadores','packs rectangulares':'packs rectangulares'};
+  var sp={'aro nuevo':'aros nuevos','placa filtrante':'placas filtrantes','p.filtrante':'placas filtrantes','riñon':'riñones','tubular':'tubulares','tubulares h':'tubulares H','eliminador':'eliminadores','packs rectangulares':'packs rectangulares'};
   if(sp[l])return sp[l];
   if(/[ \/]/.test(l)||/s$/.test(l))return l;
   return /[aeiou]$/.test(l)?l+'s':l+(/[rnl]$/.test(l)?'es':'s');
@@ -3170,7 +3170,7 @@ function renderTable(){
       '<td><b style="font-family:IBM Plex Mono,monospace">'+fOP(r.OP)+'</b>'+mnetFlag+'</td>'+
       '<td>'+sb(r.XSTATUS)+'</td>'+
       '<td style="font-size:10px;font-weight:600;color:'+ac(r.AREA)+'">'+r.AREA+'</td>'+
-      '<td style="color:var(--muted);font-size:10px">'+(/^(tubulares?|ftubo|helvex)$/i.test(r.SUBAREA||'')?'Tubular':r.SUBAREA)+'</td>'+
+      '<td style="color:var(--muted);font-size:10px">'+(/^(tubulares|helvex)$/i.test(r.SUBAREA||'')?'Tubulares H':(/^(tubular|ftubo)$/i.test(r.SUBAREA||'')?'Tubular':r.SUBAREA))+'</td>'+
       '<td class="col-ped" style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent4)">'+(pedShort(r.OP)||'--')+'</td>'+
       '<td style="font-size:10px;font-weight:600">'+(r.VENDEDOR||'--')+'</td>'+
       '<td style="font-family:IBM Plex Mono,monospace">'+fmtNum(parseInt(r.CANT)||0)+'</td>'+
@@ -3310,7 +3310,7 @@ function showDayTip(el){
     groups[key].pz+=(parseInt(r.CANT)||0);groups[key].ops[String(r.OP)]=1;opSet[String(r.OP)]=1;
   });
   var aOrd=['Disco','Aros','Telar','Varios','ALMC'];
-  var sOrd=['Disco','Pack','Manual','Oblongo/Manual','Ri\u00f1on','Ri\u00f1on/Manual','Oblongo','Tiras','Tapas','Armar','Tubular','Tubulares','Remallado','Empaque','Criba','Eliminador','Placa filtrante','Embolsados','Nuevo','Pack Rect / Manual'];
+  var sOrd=['Disco','Pack','Manual','Oblongo/Manual','Ri\u00f1on','Ri\u00f1on/Manual','Oblongo','Tiras','Tapas','Armar','Tubular','Tubulares H','Remallado','Empaque','Criba','Eliminador','Placa filtrante','Embolsados','Nuevo','Pack Rect / Manual'];
   var list=Object.keys(groups).map(function(k){return groups[k];}).sort(function(a,b){
     var ia=aOrd.indexOf(a.area),ib=aOrd.indexOf(b.area);ia=ia<0?99:ia;ib=ib<0?99:ib;
     if(ia!==ib)return ia-ib;
@@ -3368,7 +3368,7 @@ function normSub(s){
   var map={'FTUBO':'Tubular','TAPAS':'Tapas','MANUAL':'Manual','DISCO':'Disco',
     'PACK':'Pack','OBLONGO':'Oblongo','REMALLADO':'Remallado','CRIBA':'Criba',
     'ELIMINADOR':'Eliminador','P.FILTRANTE':'Placa filtrante','EMBOLSADOS':'Embolsados',
-    'TUBULARES':'Tubular','ARMAR':'Armar','HELVEX':'Tubular','NUEVO':'Nuevo',
+    'TUBULARES':'Tubulares H','TUBULARES H':'Tubulares H','ARMAR':'Armar','HELVEX':'Tubulares H','NUEVO':'Nuevo',
     'RINON':'Riñon','RIÑON':'Riñon','TIRAS':'Tiras',
     'PACK RECT / MANUAL':'Packs rectangulares','PACK RECT':'Packs rectangulares',
     'EMPAQUE':'Empaque','ARMAR / PUNTEAR':'Armar / Puntear'};
