@@ -1092,6 +1092,16 @@ html body #secRow .tface .tc>span{font-size:11px!important;font-weight:700!impor
 html body #secRow .tface .tc>span>span:first-child{margin-right:5px!important}
 html body #secRow .tface .tc [data-nm]::before{font-weight:400!important;font-size:11px!important;color:var(--muted)!important;margin:0 0 0 4px!important;overflow:hidden;text-overflow:ellipsis}
 }
+/* Movil: tarjetas de resumen con todas las subareas visibles (icono + cantidad en 2 columnas), sin recorte ni scroll interno */
+@media(max-width:640px){
+html body #secRow>.st.st:not(.t-sk):not(#clBar){height:auto!important;overflow:visible!important}
+html body #secRow>.st.st:not(.t-sk):not(#clBar)>.tface{height:auto!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding-bottom:6px!important;border-radius:12px!important}
+html body #secRow .tface .tn{border-radius:12px 12px 0 0}
+html body #secRow .tface .tc{display:grid!important;grid-template-columns:1fr 1fr;gap:5px 6px!important;align-items:center!important;overflow:visible!important}
+html body #secRow .tface .tc>span{font-size:12px!important;font-weight:700!important;white-space:nowrap;min-width:0}
+html body #secRow .tface .tc>span>span:first-child{margin-right:4px!important}
+html body #secRow .tface .tc [data-nm]::before{display:none!important}
+}
 </style>
 </head>
 <body>
