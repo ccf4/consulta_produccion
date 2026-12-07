@@ -3488,7 +3488,7 @@ document.querySelectorAll('.mo').forEach(function(m){new MutationObserver(upd).o
     }
     all.forEach(function(e){e.classList.add('hk');});
     try{hkNav([op],null,null);}catch(e){}
-    try{var _rs=[].slice.call(document.querySelectorAll('#ag .td-row[onclick^="showDetail(\''+op+'\')"]')).filter(function(e){return e.offsetParent;});if(_rs.length>1)_rs.forEach(function(e){e.classList.add('hk2');});}catch(e){}
+    try{var _rs=[].slice.call(document.querySelectorAll('#td .td-row[onclick^="showDetail(\''+op+'\')"],#ag .td-row[onclick^="showDetail(\''+op+'\')"]')).filter(function(e){return e.offsetParent;});if(_rs.length>1)_rs.forEach(function(e){e.classList.add('hk2');});}catch(e){}
   }
   document.addEventListener('mouseover',function(ev){
     var c=ev.target.closest&&ev.target.closest('.tc [data-hk],#clBadges [data-hk],#wgBadges [data-hk],#ag .st [data-hk]');
