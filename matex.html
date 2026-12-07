@@ -1085,6 +1085,13 @@ html body #ag .td-desc,html body #ag .td-row:not(:has(.td-era)) .td-desc{grid-co
 html body #ag .td-ec{grid-column:8!important}
 html body #ag .td-sub>.td-ico{grid-column:9!important}
 }
+/* Tarjetas de resumen (hoy / vencidas / reprogramadas / stock): subareas en 2 columnas alineadas (opcion F) */
+@media(min-width:901px){
+html body #secRow .tface .tc{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:3px 10px!important;align-items:center!important}
+html body #secRow .tface .tc>span{font-size:12.5px!important;font-weight:700!important;min-width:0;white-space:nowrap}
+html body #secRow .tface .tc>span>span:first-child{margin-right:5px!important}
+html body #secRow .tface .tc [data-nm]::before{font-weight:400!important;font-size:11px!important;color:var(--muted)!important;margin:0 0 0 4px!important;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
