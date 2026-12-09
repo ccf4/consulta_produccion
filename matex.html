@@ -1139,6 +1139,10 @@ html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-
 #tdFilt .cs-clr{margin-left:6px}
 @media(max-width:640px){#tdFilt .cs-lg{padding:4px 6px}#tdFilt .cs-lr+.cs-lr{margin-left:0;padding-left:0;border-left:0}#tdFilt .cs-lr{flex-basis:100%}}
 .gantt-table td.dias{font-family:IBM Plex Mono,monospace;font-size:11px;white-space:nowrap}.gantt-table td.dias i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;border:1px solid rgba(0,0,0,.1);vertical-align:-1px}.gantt-table td.dias b{font-weight:700}
+/* Entregas hoy: la pastilla de stock lleva siempre el texto "stock", igual que en las demas secciones (antes, con el estatus PEND/ENTREGADA al lado, quedaba solo el icono) */
+html body #td .td-row .kx.kw{width:auto!important;gap:3px!important;padding:0 6px 0 4px!important;border-radius:7px;font-size:10px;font-weight:700;line-height:1;white-space:nowrap}
+html body #td .td-row .kx.kw .kt{display:inline!important}
+@media(max-width:900px){html body #td .td-row.td-stock .td-sub{grid-template-columns:minmax(0,92px) auto auto!important}}
 </style>
 </head>
 <body>
