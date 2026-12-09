@@ -3201,7 +3201,7 @@ function opDetalle(){
   var m={};
   RAW.forEach(function(r){
     var o=String(r.OP),e=m[o]||(m[o]={_MESH:[],_MAT:[],_TAM:[]});
-    [['_MESH',r.MESH],['_MAT',r.MAT],['_TAM',r.TROQUEL1]].forEach(function(p){var v=String(p[1]==null?'':p[1]).trim();if(v&&e[p[0]].indexOf(v)<0)e[p[0]].push(v);});
+    [['_MESH',r.MESH],['_MAT',r.MAT],['_TAM',r.TROQUEL1]].forEach(function(p){var v=String(p[1]==null?'':p[1]).trim();if(p[0]==='_TAM'&&/^[\d.,]+(\s*[xX]\s*[\d.,]+)*$/.test(v))v+=' mm';if(v&&e[p[0]].indexOf(v)<0)e[p[0]].push(v);});
   });
   return m;
 }
