@@ -1138,6 +1138,7 @@ html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-
 #tdFilt .cs-lg.filt .cs-hint{margin-left:12px}
 #tdFilt .cs-clr{margin-left:6px}
 @media(max-width:640px){#tdFilt .cs-lg{padding:4px 6px}#tdFilt .cs-lr+.cs-lr{margin-left:0;padding-left:0;border-left:0}#tdFilt .cs-lr{flex-basis:100%}}
+.gantt-table td.dias{font-family:IBM Plex Mono,monospace;font-size:11px;white-space:nowrap}.gantt-table td.dias i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;border:1px solid rgba(0,0,0,.1);vertical-align:-1px}.gantt-table td.dias b{font-weight:700}
 </style>
 </head>
 <body>
@@ -1211,7 +1212,7 @@ html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-
         <th onclick="sortBy(9)">Tamaño<span class="si"></span></th>
         <th onclick="sortBy(10)">FProm<span class="si"></span></th>
         <th onclick="sortBy(11)">FTerm<span class="si"></span></th>
-        <th>Timeline</th>
+        <th onclick="sortBy(12)">Días abierta<span class="si"></span></th>
       </tr></thead><tbody id="tb"></tbody></table>
     </div></div>
   </div>
@@ -3107,7 +3108,7 @@ function renderResumenAbiertas(d,aF){
   });
   cas+='</div></div></div>';
   var LB=[['0','\u2264 15 d'],['1','16\u201330 d'],['2','31\u201360 d'],['3','> 60 d']];
-  var leg='<div class="cs-lg"><div class="cs-lr">'+(function(){var sel=window._todasAreas||{},o='<span class="cs-lt cs-ar-t">\u00c1rea</span>';['Disco','Aros','Telar','Varios','ALMC'].filter(function(a){return DATA.some(function(r){return r.AREA===a;});}).forEach(function(a){o+='<span class="cs-chip cs-ar'+(sel[a]?' on':'')+'" onclick="toggleTodasArea(\''+a+'\')" style="display:inline-flex;align-items:center">'+areaIcon(a,14)+'<span style="margin-left:4px">'+aLbl(a)+'</span></span>';});return o;})()+'<span class="cs-clr" onclick="resFilClear()">Quitar filtro</span><span class="cs-hint" id="csHint">1 casilla = 1 orden por sub\u00e1rea</span></div><div class="cs-lr"><span class="cs-lt">Antig\u00fcedad de la orden</span>'+LB.map(function(b){return '<span class="cs-chip" data-f="'+b[0]+'" onclick="resFilToggle(\''+b[0]+'\')"><i class="cx'+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'<span class="cs-chip" data-f="v" onclick="resFilToggle(\'v\')"><i class="cxv-k"></i>Vencida</span></div></div>';
+  var leg='<div class="cs-lg"><div class="cs-lr">'+(function(){var sel=window._todasAreas||{},o='<span class="cs-lt cs-ar-t">\u00c1rea</span>';['Disco','Aros','Telar','Varios','ALMC'].filter(function(a){return DATA.some(function(r){return r.AREA===a;});}).forEach(function(a){o+='<span class="cs-chip cs-ar'+(sel[a]?' on':'')+'" onclick="toggleTodasArea(\''+a+'\')" style="display:inline-flex;align-items:center">'+areaIcon(a,14)+'<span style="margin-left:4px">'+aLbl(a)+'</span></span>';});return o;})()+'</div><div class="cs-lr"><span class="cs-lt">Antig\u00fcedad de la orden</span>'+LB.map(function(b){return '<span class="cs-chip" data-f="'+b[0]+'" onclick="resFilToggle(\''+b[0]+'\')"><i class="cx'+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'<span class="cs-chip" data-f="v" onclick="resFilToggle(\'v\')"><i class="cxv-k"></i>Vencida</span><span class="cs-clr" onclick="resFilClear()">Quitar filtro</span><span class="cs-hint" id="csHint">1 casilla = 1 orden por sub\u00e1rea</span></div></div>';
   cas=cas.replace('@@LEG@@','');window._resLeg=leg;
   window._resTabla=h;window._resCas=cas;
   paintResumen();
@@ -3197,6 +3198,12 @@ function toggleTodasArea(a){
   s[a]=!s[a];
   renderTodasAreaBtns();renderTable();
 }
+function diasAb(r){var f=pd(r.FEMIT)||pd(r.FVALE);if(!f)return null;return Math.max(0,daysDiff(f,today()));}
+function diasTd(r){
+  var d=diasAb(r);if(d==null)return '<td class="dias" style="color:var(--muted)">--</td>';
+  var c=d<=15?'#bbf7d0':(d<=30?'#fde68a':(d<=60?'#fdba74':'#ea580c'));
+  return '<td class="dias"><i style="background:'+c+'"></i><b>'+d+'</b> d</td>';
+}
 function opDetalle(){
   var m={};
   RAW.forEach(function(r){
@@ -3219,13 +3226,14 @@ function renderTable(){
   if(aAny)d=d.filter(function(x){return aSel[x.AREA];});
   renderResumenAbiertas(d,aF);
   if(window._resKeep)d=d.filter(function(x){return window._resKeep[String(x.OP)];});
-  var colKeys=['OP','XSTATUS','AREA','SUBAREA','_PED','VENDEDOR','CANT','_MESH','_MAT','_TAM','FProm','FTERM'];
+  var colKeys=['OP','XSTATUS','AREA','SUBAREA','_PED','VENDEDOR','CANT','_MESH','_MAT','_TAM','FProm','FTERM','_DIAS'];
   var DET=opDetalle();
-  if(sortCol>=0&&sortCol<=11){
+  if(sortCol>=0&&sortCol<=12){
     var key=colKeys[sortCol];
     d.sort(function(a,b){
       var gv=function(o){return key==='_PED'?ped(o.OP):(key==='_MESH'||key==='_MAT'||key==='_TAM'?((DET[String(o.OP)]||{})[key]||[''])[0]:(o[key]||''));};
       var av=gv(a),bv=gv(b);
+      if(key==='_DIAS'){var da=diasAb(a),db=diasAb(b);return ((da==null?-1:da)-(db==null?-1:db))*sortDir;}
       if(key==='OP'||key==='CANT')return (parseFloat(av)-parseFloat(bv))*sortDir;
       if(['FProm','FTERM'].indexOf(key)>=0){var ad=pd(String(av))||new Date(9999,0),bd=pd(String(bv))||new Date(9999,0);return (ad-bd)*sortDir;}
       return String(av).localeCompare(String(bv))*sortDir;
@@ -3248,14 +3256,14 @@ function renderTable(){
       '<td><b style="font-family:IBM Plex Mono,monospace">'+fOP(r.OP)+'</b>'+mnetFlag+'</td>'+
       '<td>'+sb(r.XSTATUS)+'</td>'+
       '<td style="font-size:10px;font-weight:600;color:'+ac(r.AREA)+'">'+r.AREA+'</td>'+
-      '<td style="color:var(--muted);font-size:10px">'+(/^(tubulares|helvex)$/i.test(r.SUBAREA||'')?'Tubulares H':(/^(tubular|ftubo)$/i.test(r.SUBAREA||'')?'Tubular':r.SUBAREA))+'</td>'+
+      '<td style="color:var(--muted);font-size:10px">'+(normSub(r.SUBAREA)||'')+'</td>'+
       '<td class="col-ped" style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent4)">'+(pedShort(r.OP)||'--')+'</td>'+
       '<td style="font-size:10px;font-weight:600">'+(r.VENDEDOR||'--')+'</td>'+
       '<td style="font-family:IBM Plex Mono,monospace">'+fmtNum(parseInt(r.CANT)||0)+'</td>'+
       detTd(DET[String(r.OP)],'_MESH')+detTd(DET[String(r.OP)],'_MAT')+detTd(DET[String(r.OP)],'_TAM')+
       '<td style="font-family:IBM Plex Mono,monospace;font-size:10px;'+rc+'"><b>'+fd(fp)+'</b></td>'+
       '<td style="font-family:IBM Plex Mono,monospace;font-size:10px">'+fd(pd(r.FTERM))+'</td>'+
-      '<td class="tl-cell">'+bar+'</td>'+
+      diasTd(r)+
       '</tr>';
   }).join('');
   
