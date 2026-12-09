@@ -1126,6 +1126,18 @@ html body #td .td-row .td-sub>.td-ico,html body #ag .td-row .td-sub>.td-ico{grid
 html body #td .td-row:not(:has(.td-era)):not(:has(.kx.kw)) .td-desc,html body #ag .td-row:not(:has(.td-era)):not(:has(.kx.kw)) .td-desc{grid-column:7 / 10!important}
 html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc{grid-column:7 / 9!important}
 }
+.cs-fhd{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:0 0 6px;display:flex;align-items:baseline;gap:8px}.cs-fhd small{font-size:10px;font-weight:400;text-transform:none;letter-spacing:0}
+#tdFilt .cs-lg{margin:0}
+/* Filtros de Todas las ordenes: una sola linea (Area | Antiguedad), chips juntos */
+#tdFilt .cs-lg{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 0;padding:6px 14px}
+#tdFilt .cs-lr{gap:2px 2px;flex-wrap:wrap}
+#tdFilt .cs-lr>.cs-lt{min-width:0;margin-right:6px;text-transform:uppercase;font-size:10px;letter-spacing:.5px;color:var(--muted)}
+#tdFilt .cs-lg .cs-chip{padding:2px 7px}
+#tdFilt .cs-lr+.cs-lr{margin-left:14px;padding-left:14px;border-left:1px solid var(--border)}
+#tdFilt .cs-lg:not(.filt) .cs-hint{display:none}
+#tdFilt .cs-lg.filt .cs-hint{margin-left:12px}
+#tdFilt .cs-clr{margin-left:6px}
+@media(max-width:640px){#tdFilt .cs-lg{padding:4px 6px}#tdFilt .cs-lr+.cs-lr{margin-left:0;padding-left:0;border-left:0}#tdFilt .cs-lr{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -1183,17 +1195,8 @@ html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-
     </div>
   </div>
   <div class="view" id="view-todas">
-        <div class="card" id="tdCard" style="margin-top:8px;margin-bottom:12px"><div class="card-body" id="tdBody" style="padding:6px 12px 10px"></div></div>
-    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;align-items:center;">
-      <span class="fl">Estado:</span>
-      <div class="fb active" onclick="filterAll('all',this)">Todas</div>
-      <div class="fb" onclick="filterAll('list x prod',this)">Lista x Prod</div>
-      <div class="fb" onclick="filterAll('X Rev',this)">X Rev</div>
-      <div class="fb" onclick="filterAll('Alm x ent',this)">Alm x Ent</div>
-      <div class="fb" onclick="filterAll('RECORTE',this)">Recorte</div>
-      <span class="fl" style="margin-left:10px">Area:</span>
-      <span id="afBtns" style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center"></span>
-    </div>
+        <div id="tdFiltCard" style="margin:10px 2px 12px"><div id="tdFilt"></div></div>
+        <div class="card" id="tdCard" style="margin-top:0;margin-bottom:12px"><div class="card-body" id="tdBody" style="padding:6px 12px 10px"></div></div>
     <div class="card"><div style="overflow-x:auto">
       <table class="gantt-table"><thead><tr>
         <th onclick="sortBy(0)">Orden<span class="si"></span></th>
@@ -3105,7 +3108,7 @@ function renderResumenAbiertas(d,aF){
   cas+='</div></div></div>';
   var LB=[['0','\u2264 15 d'],['1','16\u201330 d'],['2','31\u201360 d'],['3','> 60 d']];
   var leg='<div class="cs-lg"><div class="cs-lr">'+(function(){var sel=window._todasAreas||{},o='<span class="cs-lt cs-ar-t">\u00c1rea</span>';['Disco','Aros','Telar','Varios','ALMC'].filter(function(a){return DATA.some(function(r){return r.AREA===a;});}).forEach(function(a){o+='<span class="cs-chip cs-ar'+(sel[a]?' on':'')+'" onclick="toggleTodasArea(\''+a+'\')" style="display:inline-flex;align-items:center">'+areaIcon(a,14)+'<span style="margin-left:4px">'+aLbl(a)+'</span></span>';});return o;})()+'<span class="cs-clr" onclick="resFilClear()">Quitar filtro</span><span class="cs-hint" id="csHint">1 casilla = 1 orden por sub\u00e1rea</span></div><div class="cs-lr"><span class="cs-lt">Antig\u00fcedad de la orden</span>'+LB.map(function(b){return '<span class="cs-chip" data-f="'+b[0]+'" onclick="resFilToggle(\''+b[0]+'\')"><i class="cx'+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'<span class="cs-chip" data-f="v" onclick="resFilToggle(\'v\')"><i class="cxv-k"></i>Vencida</span></div></div>';
-  cas=cas.replace('@@LEG@@',leg);
+  cas=cas.replace('@@LEG@@','');window._resLeg=leg;
   window._resTabla=h;window._resCas=cas;
   paintResumen();
 }
@@ -3140,8 +3143,8 @@ function applyResFil(){
     h.classList.toggle('cs-gone',act&&!na);g.classList.toggle('cs-gone',act&&!na);if(h.parentNode&&h.parentNode.classList.contains('cs-blk')){var bk=h.parentNode;bk.classList.toggle('cs-gone',act&&!na);var nv2=g.querySelectorAll('.cs-tile:not(.cs-gone)').length||1,nt2=g.querySelectorAll('.cs-tile').length||1,nn=act?nv2:nt2;bk.style.flex='0 1 calc('+nn+'*var(--cw,150px) + '+(nn-1)*8+'px)';}
     sm.innerHTML=act?(nOrd(na)+(nv?' \u00b7 <b style="color:#b91c1c">'+nv+' vencida'+(nv>1?'s':'')+'</b>':'')):sm.getAttribute('data-o');
   });
-  body.querySelectorAll('.cs-chip:not(.cs-ar)').forEach(function(c){var f=c.getAttribute('data-f');c.classList.toggle('on',f==='v'?_resFil.v:!!_resFil.a[f]);});
-  var lg=body.querySelector('.cs-lg');if(lg)lg.classList.toggle('filt',act);
+  (document.getElementById('tdFilt')||body).querySelectorAll('.cs-chip:not(.cs-ar)').forEach(function(c){var f=c.getAttribute('data-f');c.classList.toggle('on',f==='v'?_resFil.v:!!_resFil.a[f]);});
+  var lg=(document.getElementById('tdFilt')||body).querySelector('.cs-lg');if(lg)lg.classList.toggle('filt',act);
   csHeights();
   window._resKeep=act?seen:null;
   var h=document.getElementById('csHint');if(h)h.textContent=act?(Object.keys(seen).length+(Object.keys(seen).length===1?' orden':' \u00f3rdenes')):'1 casilla = 1 orden por sub\u00e1rea';
@@ -3156,10 +3159,11 @@ function csHeights(){
   c.querySelectorAll('.cs-tile:not(.cs-gone)').forEach(function(t){if(t.offsetParent)m=Math.max(m,t.getBoundingClientRect().height);});
   c.style.setProperty('--ch',Math.ceil(m)+'px');
 }
-(function(){var b=document.getElementById('tdBody');if(b&&window.ResizeObserver)new ResizeObserver(csWidths).observe(b);window.addEventListener('resize',csWidths);})();
+(function(){var b=document.getElementById('tdBody'),lw=0,raf=0;function go(){raf=0;var c=document.querySelector('#tdBody .cs-blks');var w=c?c.clientWidth:0;if(w&&w!==lw){lw=w;csWidths();}}function q(){if(!raf)raf=requestAnimationFrame(go);}if(b&&window.ResizeObserver)new ResizeObserver(q).observe(b);window.addEventListener('resize',function(){lw=0;q();});})();
 function paintResumen(){
   var body=document.getElementById('tdBody');if(!body||!window._resCas)return;
   body.innerHTML=window._resCas;
+  var ft=document.getElementById('tdFilt');if(ft)ft.innerHTML=window._resLeg||'';
   csWidths();
   applyResFil();
 }
