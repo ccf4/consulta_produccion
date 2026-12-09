@@ -1145,6 +1145,12 @@ html body #td .td-row:not(:has(.td-era)) .td-sub>.td-ico,html body #ag .td-row:n
 html body #td .td-row .kx.kw{width:auto!important;gap:3px!important;padding:0 6px 0 4px!important;border-radius:7px;font-size:10px;font-weight:700;line-height:1;white-space:nowrap}
 html body #td .td-row .kx.kw .kt{display:inline!important}
 @media(max-width:900px){html body #td .td-row.td-stock .td-sub{grid-template-columns:minmax(0,92px) auto auto!important}}
+/* Entregadas ultimos 7 dias: mismo acomodo que index (cada dia es un bloque con su titulo y su linea separadora; cada dia empieza en renglon nuevo) */
+#cl .cl-day{padding:0 0 14px}
+#cl .cl-day+.cl-day{border-top:1px solid var(--border)}
+#cl .cl-day>div:first-child{font-size:11px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.6px;margin:12px 0 8px!important}
+#cl .cl-day.cl-today>div:first-child{color:var(--accent3)!important}
+#cl .cl-day:last-child{padding-bottom:0}
 </style>
 </head>
 <body>
@@ -2896,7 +2902,7 @@ function renderSemana(T){
     dayOrder.forEach(function(dk){
       var dayOps=dayGroups[dk];
       var isToday=dk===T.toISOString().slice(0,10);
-      clHtml+='<div class="cl-day">';
+      clHtml+='<div class="cl-day'+(isToday?' cl-today':'')+'">';
       clHtml+='<div style="font-size:11px;font-weight:600;color:var(--muted);margin:12px 0 6px">'+(isToday?'Hoy — ':'')+fd(pd(dayOps[0]._ref.FTERM))+'</div>';
       clHtml+='<div class="late-cards">'+dayOps.map(function(r){
         var opId=r._op,ref=r._ref,isCancelled=ref.STATUS==='C';
@@ -2952,7 +2958,7 @@ function renderSemana(T){
     }).join('');
     document.getElementById('clBadges').innerHTML=clItems?'<span style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap"><span style="display:flex;align-items:center;gap:6px;background:#dff3e7;border-radius:8px;padding:4px 8px;flex-shrink:0;color:var(--accent3)" title="Entregadas"><span style="display:flex;align-items:center;gap:16px;color:var(--text)">'+clItems+'</span></span></span>':'';
     document.getElementById('cl').innerHTML=clHtml;
-    document.getElementById('cl').classList.add('cl-srch');
+    document.getElementById('cl').classList.remove('cl-srch');
     document.querySelectorAll('#cl>.cl-day').forEach(function(d){var l=d.firstElementChild,c=d.querySelector('.late-card');if(l&&c){c.setAttribute('data-d',l.textContent.trim());}});
   }
   if(hideSinAsig)updateNavHighlight(T,WS);
