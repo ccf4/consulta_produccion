@@ -1107,6 +1107,25 @@ html body #secRow .tface .tc [data-nm]::before{display:none!important}
 html body #td .td-row{grid-template-columns:30px 112px 104px 132px 84px 96px minmax(0,1fr) max-content 26px!important}
 html body #ag .td-row{grid-template-columns:30px 112px 104px 150px 84px 72px minmax(0,1fr) max-content 26px!important}
 }
+/* Todas las ordenes: Aros / Telar / Varios comparten linea cuando caben (Disco, que es ancha, se queda en su propia linea) */
+.cs-blks{display:flex;flex-wrap:wrap;gap:0 8px;align-items:flex-start}
+.cs-blks .cs-tile{min-height:var(--ch,0)}
+.cs-blk{min-width:0;flex-shrink:1}
+.cs-blks .cs-grid{grid-template-columns:repeat(auto-fill,var(--cw,150px))}
+.cs-blk.cs-gone{display:none!important}
+.cs-blk .cs-ah{margin-top:12px}
+/* tabla: detalle de mesh / material / tamano */
+.gantt-table td.det{font-family:IBM Plex Mono,monospace;font-size:10px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gantt-table td.det .detx{color:var(--muted);font-weight:700}
+/* Entregas hoy / semanales (escritorio): el indicador "era ..." (reprogramada) siempre en el mismo lugar, tenga o no stock; la pastilla de stock va pegada a su derecha */
+@media(min-width:901px){
+html body #td .td-row{grid-template-columns:30px 112px 104px 132px 84px 96px minmax(0,1fr) 92px 70px!important}
+html body #ag .td-row{grid-template-columns:30px 112px 104px 150px 84px 72px minmax(0,1fr) 92px 70px!important}
+html body #td .td-row .td-ec,html body #ag .td-row .td-ec{grid-column:8!important;justify-self:start!important;text-align:left!important;margin:0!important;padding:0!important;min-width:0!important}
+html body #td .td-row .td-sub>.td-ico,html body #ag .td-row .td-sub>.td-ico{grid-column:9!important;justify-self:start!important;margin:0 0 0 -14px!important;width:auto!important}
+html body #td .td-row:not(:has(.td-era)):not(:has(.kx.kw)) .td-desc,html body #ag .td-row:not(:has(.td-era)):not(:has(.kx.kw)) .td-desc{grid-column:7 / 10!important}
+html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc{grid-column:7 / 9!important}
+}
 </style>
 </head>
 <body>
@@ -1184,9 +1203,11 @@ html body #ag .td-row{grid-template-columns:30px 112px 104px 150px 84px 72px min
         <th class="col-ped" onclick="sortBy(4)">Pedido<span class="si"></span></th>
         <th onclick="sortBy(5)">Vendedor<span class="si"></span></th>
         <th onclick="sortBy(6)">Cant.<span class="si"></span></th>
-        <th onclick="sortBy(7)">FVale<span class="si"></span></th>
-        <th onclick="sortBy(8)">FProm<span class="si"></span></th>
-        <th onclick="sortBy(9)">FTerm<span class="si"></span></th>
+        <th onclick="sortBy(7)">Mesh<span class="si"></span></th>
+        <th onclick="sortBy(8)">Material<span class="si"></span></th>
+        <th onclick="sortBy(9)">Tamaño<span class="si"></span></th>
+        <th onclick="sortBy(10)">FProm<span class="si"></span></th>
+        <th onclick="sortBy(11)">FTerm<span class="si"></span></th>
         <th>Timeline</th>
       </tr></thead><tbody id="tb"></tbody></table>
     </div></div>
@@ -3046,13 +3067,15 @@ function renderResumenAbiertas(d,aF){
   var allT=new Set();totO.forEach(function(s){s.forEach(function(op){allT.add(op);});});
   h+='<tr class="tr"><td class="l">Total</td>'+tot.map(function(x,i){return '<td data-tip="'+nOrd(totO[i].size)+'"'+(i===0?' style="color:#b91c1c"':'')+'>'+(x?fmtNum(x):'–')+'</td>';}).join('')+'<td class="t">'+fmtNum(tot.reduce(function(a,b){return a+b;},0))+'<small><span class="lg">'+nOrd(allT.size)+'</span><span class="sh">'+allT.size+' ord.</span></small></td></tr></tbody></table>';
   var PN=['Vencida','Esta semana','Sig. semana','Despu\u00e9s'];
-  var cas='@@LEG@@',AC=[0,0,0,0];
+  var cas='@@LEG@@<div class="cs-blks">',AC=[0,0,0,0];
 
   var lastA='';
   list.forEach(function(r,ix){
     if(r.a!==lastA){
-      if(lastA)cas+='</div>';
+      if(lastA)cas+='</div></div>';
       lastA=r.a;
+      var nT=list.filter(function(q){return q.a===r.a;}).length,wB=nT*150+(nT-1)*8;
+      cas+='<div class="cs-blk" style="flex:0 1 calc('+nT+'*var(--cw,150px) + '+(nT-1)*8+'px)">';
       var aO=new Set(),aV=new Set();list.forEach(function(q){if(q.a===r.a){q.o.forEach(function(st,i){st.forEach(function(op){aO.add(op);if(i===0)aV.add(op);});});}});
       cas+='<div class="cs-ah" style="color:'+ac(r.a)+'">'+r.a+'<small>'+nOrd(aO.size)+(aV.size?' \u00b7 <b style="color:#b91c1c">'+aV.size+' vencida'+(aV.size>1?'s':'')+'</b>':'')+'</small></div><div class="cs-grid">';
     }
@@ -3079,14 +3102,14 @@ function renderResumenAbiertas(d,aF){
     var pz=r.c.reduce(function(x,y){return x+y;},0),vN=r.o[0].size;
     cas+='<div class="cs-tile'+(vN?' hasv':'')+'"><div class="cs-hd"><span class="cs-ic">'+subIcon(r.s,r.a)+'</span><span class="cs-nm">'+r.s+'</span><span class="cs-n">'+tot+' ord.</span></div><div class="cs-sq">'+sq+'</div><div class="cs-ft">'+csFt(pz,r.c[0]||0,vN)+'</div></div>';
   });
-  cas+='</div>';
+  cas+='</div></div></div>';
   var LB=[['0','\u2264 15 d'],['1','16\u201330 d'],['2','31\u201360 d'],['3','> 60 d']];
   var leg='<div class="cs-lg"><div class="cs-lr">'+(function(){var sel=window._todasAreas||{},o='<span class="cs-lt cs-ar-t">\u00c1rea</span>';['Disco','Aros','Telar','Varios','ALMC'].filter(function(a){return DATA.some(function(r){return r.AREA===a;});}).forEach(function(a){o+='<span class="cs-chip cs-ar'+(sel[a]?' on':'')+'" onclick="toggleTodasArea(\''+a+'\')" style="display:inline-flex;align-items:center">'+areaIcon(a,14)+'<span style="margin-left:4px">'+aLbl(a)+'</span></span>';});return o;})()+'<span class="cs-clr" onclick="resFilClear()">Quitar filtro</span><span class="cs-hint" id="csHint">1 casilla = 1 orden por sub\u00e1rea</span></div><div class="cs-lr"><span class="cs-lt">Antig\u00fcedad de la orden</span>'+LB.map(function(b){return '<span class="cs-chip" data-f="'+b[0]+'" onclick="resFilToggle(\''+b[0]+'\')"><i class="cx'+b[0]+'"></i>'+b[1]+'</span>';}).join('')+'<span class="cs-chip" data-f="v" onclick="resFilToggle(\'v\')"><i class="cxv-k"></i>Vencida</span></div></div>';
   cas=cas.replace('@@LEG@@',leg);
   window._resTabla=h;window._resCas=cas;
   paintResumen();
 }
-function csFt(pz,vp,v){var pc=pz?Math.round(vp/pz*100):0;if(v&&pc<1)pc=1;return '<div class="cs-big"><b>'+fmtNum(pz)+'</b><span>pzas</span></div><div class="cs-bar"><i style="width:'+(v?pc:0)+'%"></i></div><div class="cs-vt'+(v?' on':'')+'">'+(v?fmtNum(vp)+' pzas vencidas ('+pc+'%)':'sin vencidas')+'</div>';}
+function csFt(pz,vp,v,np){var pc=pz?Math.round(vp/pz*100):0;if(v&&pc<1)pc=1;return '<div class="cs-big"><b>'+fmtNum(pz)+'</b><span>pzas</span></div><div class="cs-bar"><i style="width:'+(v&&!np?pc:0)+'%"></i></div><div class="cs-vt'+(v?' on':'')+'">'+(v?fmtNum(vp)+' pzas vencidas'+(np?'':' ('+pc+'%)'):'sin vencidas')+'</div>';}
 var _resFil={a:{},v:false};
 function resFilToggle(k){if(k==='v')_resFil.v=!_resFil.v;else _resFil.a[k]=!_resFil.a[k];applyResFil();renderTable();}
 function resFilClear(){_resFil={a:{},v:false};var ha=Object.keys(window._todasAreas||{}).some(function(k){return window._todasAreas[k];});if(ha){window._todasAreas={};renderTodasAreaBtns();renderTable();}else{applyResFil();renderTable();}}
@@ -3105,7 +3128,7 @@ function applyResFil(){
     t.classList.toggle('cs-gone',act&&!vis.length);
     if(act){
       var pz=0,v=0;vis.forEach(function(x){pz+=parseInt(x.getAttribute('data-pz'))||0;if(x.classList.contains('cxv'))v++;});
-      var vp=0;vis.forEach(function(x){if(x.classList.contains('cxv'))vp+=parseInt(x.getAttribute('data-pz'))||0;});c.textContent=vis.length+' ord.';f.innerHTML=csFt(pz,vp,v);t.classList.toggle('hasv',v>0);
+      var vp=0;vis.forEach(function(x){if(x.classList.contains('cxv'))vp+=parseInt(x.getAttribute('data-pz'))||0;});c.textContent=vis.length+' ord.';f.innerHTML=csFt(pz,vp,v,_resFil.v);t.classList.toggle('hasv',v>0);
     }else{c.textContent=c.getAttribute('data-o');f.innerHTML=f.getAttribute('data-o');t.classList.toggle('hasv',!!t.getAttribute('data-hv'));}
   });
   body.querySelectorAll('.cs-ah').forEach(function(h){
@@ -3114,17 +3137,30 @@ function applyResFil(){
     var all={},ven={};
     g.querySelectorAll('.cs-sq span:not(.cs-off)').forEach(function(x){var o=x.getAttribute('data-op');all[o]=1;if(x.classList.contains('cxv'))ven[o]=1;});
     var na=Object.keys(all).length,nv=Object.keys(ven).length;
-    h.classList.toggle('cs-gone',act&&!na);g.classList.toggle('cs-gone',act&&!na);
+    h.classList.toggle('cs-gone',act&&!na);g.classList.toggle('cs-gone',act&&!na);if(h.parentNode&&h.parentNode.classList.contains('cs-blk')){var bk=h.parentNode;bk.classList.toggle('cs-gone',act&&!na);var nv2=g.querySelectorAll('.cs-tile:not(.cs-gone)').length||1,nt2=g.querySelectorAll('.cs-tile').length||1,nn=act?nv2:nt2;bk.style.flex='0 1 calc('+nn+'*var(--cw,150px) + '+(nn-1)*8+'px)';}
     sm.innerHTML=act?(nOrd(na)+(nv?' \u00b7 <b style="color:#b91c1c">'+nv+' vencida'+(nv>1?'s':'')+'</b>':'')):sm.getAttribute('data-o');
   });
   body.querySelectorAll('.cs-chip:not(.cs-ar)').forEach(function(c){var f=c.getAttribute('data-f');c.classList.toggle('on',f==='v'?_resFil.v:!!_resFil.a[f]);});
   var lg=body.querySelector('.cs-lg');if(lg)lg.classList.toggle('filt',act);
+  csHeights();
   window._resKeep=act?seen:null;
   var h=document.getElementById('csHint');if(h)h.textContent=act?(Object.keys(seen).length+(Object.keys(seen).length===1?' orden':' \u00f3rdenes')):'1 casilla = 1 orden por sub\u00e1rea';
 }
+function csWidths(){
+  var c=document.querySelector('#tdBody .cs-blks');if(!c)return;var W=c.clientWidth;if(!W)return;
+  var k=Math.max(1,Math.floor((W+8)/158));c.style.setProperty('--cw',((W-(k-1)*8)/k)+'px');csHeights();
+}
+function csHeights(){
+  var c=document.querySelector('#tdBody .cs-blks');if(!c||!c.clientWidth)return;
+  c.style.setProperty('--ch','0px');var m=0;
+  c.querySelectorAll('.cs-tile:not(.cs-gone)').forEach(function(t){if(t.offsetParent)m=Math.max(m,t.getBoundingClientRect().height);});
+  c.style.setProperty('--ch',Math.ceil(m)+'px');
+}
+(function(){var b=document.getElementById('tdBody');if(b&&window.ResizeObserver)new ResizeObserver(csWidths).observe(b);window.addEventListener('resize',csWidths);})();
 function paintResumen(){
   var body=document.getElementById('tdBody');if(!body||!window._resCas)return;
   body.innerHTML=window._resCas;
+  csWidths();
   applyResFil();
 }
 function sortBy(col){
@@ -3157,6 +3193,20 @@ function toggleTodasArea(a){
   s[a]=!s[a];
   renderTodasAreaBtns();renderTable();
 }
+function opDetalle(){
+  var m={};
+  RAW.forEach(function(r){
+    var o=String(r.OP),e=m[o]||(m[o]={_MESH:[],_MAT:[],_TAM:[]});
+    [['_MESH',r.MESH],['_MAT',r.MAT],['_TAM',r.TROQUEL1]].forEach(function(p){var v=String(p[1]==null?'':p[1]).trim();if(v&&e[p[0]].indexOf(v)<0)e[p[0]].push(v);});
+  });
+  return m;
+}
+function detTd(e,k){
+  var a=e&&e[k]||[];
+  if(!a.length)return '<td class="det" style="color:var(--muted)">--</td>';
+  var t=a.join(' \u00b7 ').replace(/"/g,'&quot;');
+  return '<td class="det" title="'+t+'">'+a[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+(a.length>1?' <span class="detx">(+'+(a.length-1)+')</span>':'')+'</td>';
+}
 function renderTable(){
   var src=activeData();
   var T=today(),WS=wkS(T,0),WE=wkE(WS),aF='all',aSel=window._todasAreas||{},aAny=Object.keys(aSel).some(function(k){return aSel[k];});
@@ -3165,14 +3215,15 @@ function renderTable(){
   if(aAny)d=d.filter(function(x){return aSel[x.AREA];});
   renderResumenAbiertas(d,aF);
   if(window._resKeep)d=d.filter(function(x){return window._resKeep[String(x.OP)];});
-  var colKeys=['OP','XSTATUS','AREA','SUBAREA','_PED','VENDEDOR','CANT','FVALE','FProm','FTERM'];
-  if(sortCol>=0&&sortCol<=9){
+  var colKeys=['OP','XSTATUS','AREA','SUBAREA','_PED','VENDEDOR','CANT','_MESH','_MAT','_TAM','FProm','FTERM'];
+  var DET=opDetalle();
+  if(sortCol>=0&&sortCol<=11){
     var key=colKeys[sortCol];
     d.sort(function(a,b){
-      var av=key==='_PED'?ped(a.OP):(a[key]||'');
-      var bv=key==='_PED'?ped(b.OP):(b[key]||'');
+      var gv=function(o){return key==='_PED'?ped(o.OP):(key==='_MESH'||key==='_MAT'||key==='_TAM'?((DET[String(o.OP)]||{})[key]||[''])[0]:(o[key]||''));};
+      var av=gv(a),bv=gv(b);
       if(key==='OP'||key==='CANT')return (parseFloat(av)-parseFloat(bv))*sortDir;
-      if(['FVALE','FProm','FTERM'].indexOf(key)>=0){var ad=pd(String(av))||new Date(9999,0),bd=pd(String(bv))||new Date(9999,0);return (ad-bd)*sortDir;}
+      if(['FProm','FTERM'].indexOf(key)>=0){var ad=pd(String(av))||new Date(9999,0),bd=pd(String(bv))||new Date(9999,0);return (ad-bd)*sortDir;}
       return String(av).localeCompare(String(bv))*sortDir;
     });
   } else {
@@ -3197,7 +3248,7 @@ function renderTable(){
       '<td class="col-ped" style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent4)">'+(pedShort(r.OP)||'--')+'</td>'+
       '<td style="font-size:10px;font-weight:600">'+(r.VENDEDOR||'--')+'</td>'+
       '<td style="font-family:IBM Plex Mono,monospace">'+fmtNum(parseInt(r.CANT)||0)+'</td>'+
-      '<td style="font-family:IBM Plex Mono,monospace;font-size:10px">'+fd(pd(r.FVALE))+'</td>'+
+      detTd(DET[String(r.OP)],'_MESH')+detTd(DET[String(r.OP)],'_MAT')+detTd(DET[String(r.OP)],'_TAM')+
       '<td style="font-family:IBM Plex Mono,monospace;font-size:10px;'+rc+'"><b>'+fd(fp)+'</b></td>'+
       '<td style="font-family:IBM Plex Mono,monospace;font-size:10px">'+fd(pd(r.FTERM))+'</td>'+
       '<td class="tl-cell">'+bar+'</td>'+
