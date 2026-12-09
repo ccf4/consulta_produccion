@@ -1119,10 +1119,10 @@ html body #ag .td-row{grid-template-columns:30px 112px 104px 150px 84px 72px min
 .gantt-table td.det .detx{color:var(--muted);font-weight:700}
 /* Entregas hoy / semanales (escritorio): el indicador "era ..." (reprogramada) siempre en el mismo lugar, tenga o no stock; la pastilla de stock va pegada a su derecha */
 @media(min-width:901px){
-html body #td .td-row{grid-template-columns:30px 112px 104px 132px 84px 96px minmax(0,1fr) 92px 70px!important}
-html body #ag .td-row{grid-template-columns:30px 112px 104px 150px 84px 72px minmax(0,1fr) 92px 70px!important}
+html body #td .td-row{grid-template-columns:30px 112px 104px 132px 84px 96px minmax(0,1fr) 84px 52px!important}
+html body #ag .td-row{grid-template-columns:30px 112px 104px 150px 84px 72px minmax(0,1fr) 84px 52px!important}
 html body #td .td-row .td-ec,html body #ag .td-row .td-ec{grid-column:8!important;justify-self:start!important;text-align:left!important;margin:0!important;padding:0!important;min-width:0!important}
-html body #td .td-row .td-sub>.td-ico,html body #ag .td-row .td-sub>.td-ico{grid-column:9!important;justify-self:start!important;margin:0 0 0 -14px!important;width:auto!important}
+html body #td .td-row .td-sub>.td-ico,html body #ag .td-row .td-sub>.td-ico{grid-column:9!important;justify-self:start!important;margin:0 0 0 -8px!important;width:auto!important}
 html body #td .td-row:not(:has(.td-era)):not(:has(.kx.kw)) .td-desc,html body #ag .td-row:not(:has(.td-era)):not(:has(.kx.kw)) .td-desc{grid-column:7 / 10!important}
 html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc{grid-column:7!important}
 /* stock solo (sin reprogramada): comparte la columna del indicador de reprogramada; si la OP tiene ambos, el stock va pegado a la derecha de "era ..." */
