@@ -1124,7 +1124,9 @@ html body #ag .td-row{grid-template-columns:30px 112px 104px 150px 84px 72px min
 html body #td .td-row .td-ec,html body #ag .td-row .td-ec{grid-column:8!important;justify-self:start!important;text-align:left!important;margin:0!important;padding:0!important;min-width:0!important}
 html body #td .td-row .td-sub>.td-ico,html body #ag .td-row .td-sub>.td-ico{grid-column:9!important;justify-self:start!important;margin:0 0 0 -14px!important;width:auto!important}
 html body #td .td-row:not(:has(.td-era)):not(:has(.kx.kw)) .td-desc,html body #ag .td-row:not(:has(.td-era)):not(:has(.kx.kw)) .td-desc{grid-column:7 / 10!important}
-html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc{grid-column:7 / 9!important}
+html body #td .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc,html body #ag .td-row:not(:has(.td-era)):has(.kx.kw) .td-desc{grid-column:7!important}
+/* stock solo (sin reprogramada): comparte la columna del indicador de reprogramada; si la OP tiene ambos, el stock va pegado a la derecha de "era ..." */
+html body #td .td-row:not(:has(.td-era)) .td-sub>.td-ico,html body #ag .td-row:not(:has(.td-era)) .td-sub>.td-ico{grid-column:8!important;margin:0!important}
 }
 .cs-fhd{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:0 0 6px;display:flex;align-items:baseline;gap:8px}.cs-fhd small{font-size:10px;font-weight:400;text-transform:none;letter-spacing:0}
 #tdFilt .cs-lg{margin:0}
