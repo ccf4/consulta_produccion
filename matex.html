@@ -1222,8 +1222,8 @@ html body #td .td-row .kx.kw .kt{display:inline!important}
         <th onclick="sortBy(7)">Mesh<span class="si"></span></th>
         <th onclick="sortBy(8)">Material<span class="si"></span></th>
         <th onclick="sortBy(9)">Tamaño<span class="si"></span></th>
-        <th onclick="sortBy(10)">FProm<span class="si"></span></th>
-        <th onclick="sortBy(11)">FTerm<span class="si"></span></th>
+        <th onclick="sortBy(10)">Creada<span class="si"></span></th>
+        <th onclick="sortBy(11)">Entrega prog<span class="si"></span></th>
         <th onclick="sortBy(12)">Días abierta<span class="si"></span></th>
       </tr></thead><tbody id="tb"></tbody></table>
     </div></div>
@@ -3238,7 +3238,7 @@ function renderTable(){
   if(aAny)d=d.filter(function(x){return aSel[x.AREA];});
   renderResumenAbiertas(d,aF);
   if(window._resKeep)d=d.filter(function(x){return window._resKeep[String(x.OP)];});
-  var colKeys=['OP','XSTATUS','AREA','SUBAREA','_PED','VENDEDOR','CANT','_MESH','_MAT','_TAM','FProm','FTERM','_DIAS'];
+  var colKeys=['OP','XSTATUS','AREA','SUBAREA','_PED','VENDEDOR','CANT','_MESH','_MAT','_TAM','FEMIT','FTERM','_DIAS'];
   var DET=opDetalle();
   if(sortCol>=0&&sortCol<=12){
     var key=colKeys[sortCol];
@@ -3247,7 +3247,7 @@ function renderTable(){
       var av=gv(a),bv=gv(b);
       if(key==='_DIAS'){var da=diasAb(a),db=diasAb(b);return ((da==null?-1:da)-(db==null?-1:db))*sortDir;}
       if(key==='OP'||key==='CANT')return (parseFloat(av)-parseFloat(bv))*sortDir;
-      if(['FProm','FTERM'].indexOf(key)>=0){var ad=pd(String(av))||new Date(9999,0),bd=pd(String(bv))||new Date(9999,0);return (ad-bd)*sortDir;}
+      if(['FEMIT','FTERM'].indexOf(key)>=0){var ad=pd(String(av))||new Date(9999,0),bd=pd(String(bv))||new Date(9999,0);return (ad-bd)*sortDir;}
       return String(av).localeCompare(String(bv))*sortDir;
     });
   } else {
@@ -3273,8 +3273,8 @@ function renderTable(){
       '<td style="font-size:10px;font-weight:600">'+(r.VENDEDOR||'--')+'</td>'+
       '<td style="font-family:IBM Plex Mono,monospace">'+fmtNum(parseInt(r.CANT)||0)+'</td>'+
       detTd(DET[String(r.OP)],'_MESH')+detTd(DET[String(r.OP)],'_MAT')+detTd(DET[String(r.OP)],'_TAM')+
-      '<td style="font-family:IBM Plex Mono,monospace;font-size:10px;'+rc+'"><b>'+fd(fp)+'</b></td>'+
-      '<td style="font-family:IBM Plex Mono,monospace;font-size:10px">'+fd(pd(r.FTERM))+'</td>'+
+      '<td style="font-family:IBM Plex Mono,monospace;font-size:10px">'+(pd(r.FEMIT)?fd(pd(r.FEMIT)):'--')+'</td>'+
+      '<td style="font-family:IBM Plex Mono,monospace;font-size:10px;'+rc+'"><b>'+fd(pd(r.FTERM))+'</b></td>'+
       diasTd(r)+
       '</tr>';
   }).join('');
