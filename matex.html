@@ -1152,6 +1152,15 @@ html body #td .td-row .kx.kw .kt{display:inline!important}
 #cl .cl-day.cl-today>div:first-child{color:var(--accent3)!important}
 #cl .cl-day:last-child{padding-bottom:0}
 @media(max-width:900px){html body #secRow>.st.t-rp,html body #secRow>.st.t-sk,html body #secRow>#proxTile{grid-column:span 6!important}}
+@media(min-width:901px){html:not(.zz1):not(.zz2) #clBar#clBar .sh-wrap,html:not(.zz1):not(.zz2) #clBar#clBar #clBadges{order:3!important;flex:1 0 100%!important;min-width:0!important;margin-left:-2px!important}html:not(.zz1):not(.zz2) #clBar#clBar .wk-toggle{order:2!important}html:not(.zz1):not(.zz2) #clBar#clBar:has(+ #clCard:not([style*="none"])){padding-bottom:8px!important}}
+.dgi{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#2563eb;flex:none;margin-left:8px;vertical-align:middle}
+.dgi:hover{opacity:.7}
+#diagOv{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:2000;overflow:auto;padding:24px 16px}
+#diagOv.open{display:block}
+#diagOv .dgBox{max-width:1100px;margin:0 auto;background:#fff;border-radius:12px;padding:12px;position:relative}
+#diagOv .dgHead{display:flex;justify-content:space-between;align-items:center;font:700 14px system-ui,sans-serif;color:#111;margin:0 0 8px}
+#diagOv .dgX{border:none;background:#e5e7eb;border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer;color:#111}
+#diagOv img{display:block;width:100%;height:auto;border-radius:6px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -2632,7 +2641,7 @@ function renderAgenda(T,src){
     var key='w'+off,ops={},badge={};
     W.days.forEach(function(d){d.rows.forEach(function(g){ops[g.op]=1;var bk=g.area+'|'+g.sub;var b=badge[bk]||(badge[bk]={area:g.area,sub:g.sub,total:0,ops:{}});b.total+=g.cant;b.ops[g.op]=1;});});
     var rng=(ws.getMonth()===we.getMonth()?ws.getDate()+' \u2013 '+we.getDate()+' '+mon(we):ws.getDate()+' '+mon(ws)+' \u2013 '+we.getDate()+' '+mon(we));
-    var title=off===0?'Entregas programadas semana actual':(off===1?'Programadas pr\u00f3xima semana':'Programadas semana del '+rng);
+    var title=off===0?'Entregas programadas esta semana':(off===1?'Programadas pr\u00f3xima semana':'Programadas semana del '+rng);
     var extra=off===1?' \u00b7 '+rng:'';
     var open=q?true:(agState[key]!==undefined?agState[key]:ix===0);
     var bodyH='';
@@ -2930,6 +2939,7 @@ function renderSemana(T){
           +'<span style="display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:'+ac(r._area)+'">'+(r._scope==='area'&&r._subs&&r._subs.length>1?r._subs.map(function(sk){return subIcon(sk,r._area);}).join('')+subLabel:(r._scope==='op'?opSubInner(rparts):subIcon(r._sub||r._area,r._area)+subLabel))+'</span>'
           +'<span'+(isPartial?' class="cl-pa"':'')+' style="background:'+badgeBg+';color:'+badgeColor+';font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px">'+badgeText+'</span>'
           +'</div>'
+          +(function(){var _c=cliCorto(opId);return _c?'<div class="cl-cli" style="font-size:10px;color:var(--muted);opacity:.86;margin:-2px 0 0;max-width:100%;overflow:hidden">'+_c+'</div>':'';})()
           +'<div style="display:block;margin-bottom:3px">'
           +'<span style="font-size:12px;font-weight:700;font-family:IBM Plex Mono,monospace;color:var(--accent4)">'+fOP(opId)+(ped(opId)?'<span class="ped-ref" style="font-weight:400"> · '+fPed(ped(opId))+'</span>':'')+'</span>'
           +(function(){var _a=getArts(opId);if(!_a.length)return '';return '<span class="cl-art" title="'+String(_a.join(' | ')).replace(/"/g,'&quot;')+'" style="font-size:10px;color:var(--text);opacity:.85;display:flex;gap:4px;max-width:100%;margin-top:2px;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis;min-width:0">'+_a[0]+'</span>'+(_a.length>1?'<b style="flex:none;color:var(--muted)">+'+(_a.length-1)+'</b>':'')+'</span>';})()
@@ -3612,6 +3622,42 @@ document.querySelectorAll('.mo').forEach(function(m){new MutationObserver(upd).o
   function start(){all();var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;all();});}).observe(document.body,{subtree:true,childList:true,characterData:true});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+</script>
+<div id="diagOv" onclick="if(event.target===this||event.target.classList.contains('dgX'))cerrarDiagrama()"><div class="dgBox"><div class="dgHead"><span id="dgT"></span><button class="dgX">&#x2715;</button></div><div id="dgImgs"></div></div></div>
+<script>
+// ===== Diagramas por OP: imágenes en ccf4.github.io/Produccion/diagramas/OP<num>.png =====
+// Al agregar un diagrama nuevo, sumar el número de OP a esta lista (valor = cantidad de imágenes: OP<num>.png, OP<num>_2.png...).
+var DIAG_BASE='https://ccf4.github.io/Produccion/diagramas/';
+var DIAGRAMAS={'31336':1,'31382':1,'31444':1,'31528':1,'31534':1,'31541':1,'31549':1,'31649':1,'31664':1,'31666':1};
+var DIAG_ICON='<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 3 L3 21 L21 21 Z M7 12.2 L7 17 L11.8 17 Z"/></svg>';
+function abrirDiagrama(op){
+  var n=DIAGRAMAS[op]||1,v=Math.floor(Date.now()/600000),h='';
+  for(var i=1;i<=n;i++)h+='<img src="'+DIAG_BASE+'OP'+op+(i>1?'_'+i:'')+'.png?v='+v+'" alt="Diagrama OP '+op+'">';
+  document.getElementById('dgT').textContent='Diagrama \u00b7 OP '+op;
+  document.getElementById('dgImgs').innerHTML=h;
+  document.getElementById('diagOv').classList.add('open');
+}
+function cerrarDiagrama(){document.getElementById('diagOv').classList.remove('open');}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;var o=document.getElementById('diagOv');
+  if(o&&o.classList.contains('open')){o.classList.remove('open');e.preventDefault();e.stopPropagation();}
+},true);
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest&&e.target.closest('.dgi');if(!t)return;
+  e.stopPropagation();e.preventDefault();abrirDiagrama(t.getAttribute('data-op'));
+},true);
+function marcarDiagramaDetalle(){
+  var md=document.getElementById('modal');if(!md||md.querySelector('.dgi'))return;
+  var mo=md.querySelector('.mdOp');if(!mo)return;
+  var m=(mo.textContent||'').match(/(\d+)/);if(!m)return;m[1]=String(parseInt(m[1],10));if(!DIAGRAMAS[m[1]])return;
+  var lab=[].slice.call(md.querySelectorAll('.dk, .mdL')).filter(function(x){return /^Partes y malla|^Partidas/i.test(x.textContent.trim());})[0];
+  var host=lab||md.querySelector('.mdSub');if(!host)return;
+  if(lab){lab.style.display='flex';lab.style.justifyContent='space-between';lab.style.alignItems='center';}
+  var sp=document.createElement('span');sp.className='dgi';sp.title='Ver diagrama';sp.setAttribute('data-op',m[1]);sp.innerHTML=DIAG_ICON;
+  if(lab)sp.style.marginLeft='0';
+  host.appendChild(sp);
+}
+(function(){var mo=document.getElementById('modal');if(!mo)return;var tm=null;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(marcarDiagramaDetalle,0);}).observe(mo,{childList:true,subtree:true});})();
 </script>
 </body>
 </html>
