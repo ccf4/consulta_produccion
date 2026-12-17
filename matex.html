@@ -1221,6 +1221,37 @@ html body #secRow>.st .tc>span>span:first-child svg{width:14px!important;height:
 #tmrBar button.tmr-go{margin-left:0;width:26px;height:26px;padding:0;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,#2563eb 14%,var(--icbase,#fff));color:var(--accent);flex:none;transition:filter .1s}
 #tmrBar button.tmr-go:hover{filter:brightness(.95)}
 #tmrBar.late button.tmr-go{background:var(--accent);color:#fff}
+@media(min-width:901px){html.flt-on #ag .ag-st .sh-wrap{order:2!important;flex:1 1 0!important;min-width:260px;margin-left:6px}html.flt-on #ag .ag-st .wk-toggle{order:3!important}html.flt-on #vcBar .sh-wrap,html.flt-on #vcBar #vcB{order:2!important;flex:1 1 0!important;min-width:260px;margin-left:6px}html.flt-on #vcBar .wk-toggle{order:3!important}}
+#secRow>#vcBar{grid-column:1/-1!important;order:5;cursor:pointer;display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:wrap!important;row-gap:7px;gap:8px;background:var(--surface2)!important;border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin:0;overflow:hidden}
+#secRow>#vcBar:hover{background:var(--surface)!important}
+#vcBar .wk-summary-title{order:1;flex-shrink:0}#vcBar .pz-wrap{display:none}
+#vcBar .wk-toggle{order:2;margin-left:auto}
+#vcBar .sh-wrap,#vcBar #vcB{order:3;flex:1 0 100%!important;min-width:0;margin-left:-2px}
+#vcBar [data-nm]::before{content:attr(data-nm);order:1;font-weight:600;color:var(--text);margin:0 0 0 4px;white-space:nowrap}
+#vcBar [data-nm]::after{order:2}
+#secRow #vcBar [data-oc]::after{display:inline}
+#vcBar #vcB>span>span,#vcBar .sh-wrap #vcB>span>span{background:#ecfdf5!important;border:1px solid #a7dcbc!important}
+:root[data-theme=dark] #vcBar #vcB>span>span{background:rgba(52,211,153,.16)!important;border-color:rgba(52,211,153,.45)!important}
+@media(min-width:901px){#vcBar:has(+ .t-venc + #loCard:not([style*="none"])) .sh-wrap,#vcBar:has(+ .t-venc + #loCard:not([style*="none"])) #vcB{order:2!important;flex:1 1 0!important;min-width:0;margin-left:6px}#vcBar:has(+ .t-venc + #loCard:not([style*="none"])) .wk-toggle{order:3!important}}#vcBar:has(+ .t-venc + #loCard:not([style*="none"])){padding-bottom:2px!important}#loCard>.card-body>:first-child{margin-top:0!important}
+#vcBar:has(+ .t-venc + #loCard:not([style*="none"])) #vcB>span>span{border-color:#eef0f3!important;background:#f7f8fa!important}
+:root[data-theme=dark] #vcBar:has(+ .t-venc + #loCard:not([style*="none"])) #vcB>span>span{border-color:rgba(255,255,255,.08)!important;background:rgba(255,255,255,.06)!important}
+#vcBar:has(+ .t-venc + #loCard:not([style*="none"])){margin-bottom:-10px!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;background:var(--surface)!important;border-bottom:0!important}
+@media(min-width:901px){html:not(.zz1):not(.zz2) #vcBar#vcBar .sh-wrap,html:not(.zz1):not(.zz2) #vcBar#vcBar #vcB{order:3!important;flex:1 0 100%!important;min-width:0!important;margin-left:-2px!important}html:not(.zz1):not(.zz2) #vcBar#vcBar .wk-toggle{order:2!important}html:not(.zz1):not(.zz2) #vcBar#vcBar:has(+ .t-venc + #loCard:not([style*="none"])){padding-bottom:8px!important}}
+#secRow>#vcBar{order:-1!important}#vcBar #vcB>span>span{background:#fdf0f0!important;border:1px solid #f0b8b8!important}#vcBar:has(+ .t-venc + #loCard:not([style*="none"])) #vcB>span>span{border-color:#eef0f3!important;background:#f7f8fa!important}
+html body #secRow #vcBar #vcB>span>span{background:#fef2f2!important;border:1px solid #f3b4b4!important}
+html body #secRow #vcBar{background:#fff7f7!important;border-color:#f0c4c4!important}
+html body #secRow #vcBar .sum-ttl{color:#b91c1c!important}
+html body #secRow #vcBar .wk-toggle,html body #secRow #vcBar .wk-toggle *{color:#b91c1c!important}
+
+html:not(.vx-otros) #secRow>#vcBar{display:none!important}
+html.vx-otros #secRow>.st:not(#a1):not(#a2):not(#a3){display:none!important}
+html.vx-otros #secRow>#col1{display:none!important}
+html.vx-otros #secRow>#vcBar{order:-2!important}
+html.vx-otros #secRow>#loCard{order:-1!important}
+:root[data-theme=dark] #secRow #vcBar #vcB>span>span{background:rgba(248,113,113,.12)!important;border-color:rgba(248,113,113,.4)!important}
+:root[data-theme=dark] #secRow #vcBar{background:rgba(248,113,113,.07)!important;border-color:rgba(248,113,113,.35)!important}
+:root[data-theme=dark] #secRow #vcBar .sum-ttl,:root[data-theme=dark] #secRow #vcBar .wk-toggle,:root[data-theme=dark] #secRow #vcBar .wk-toggle *{color:#fca5a5!important}
+.wk-tc>span:not(.sum-lab):not(.sum-ttl){color:color-mix(in srgb,var(--muted) 62%,var(--text))!important}
 </style>
 </head>
 <body>
@@ -1516,10 +1547,11 @@ var vflt=(function(){
 })();
 function guardarVend(){if(urlParams.get('prod'))return;try{localStorage.setItem('matex_vend',vflt.join(','));}catch(e){}}
 function vendMatch(v){
-  if(!vflt.length)return true;
+  // '...' (OTROS) no filtra: solo cambia la vista del Resumen (barra de vencidas); filtran los vendedores que haya junto a el
+  var f=vflt.filter(function(x){return x!=='OTROS';});
+  if(!f.length)return true;
   v=(v||'').trim();
-  if(vflt.indexOf(v)>=0)return true;
-  return vflt.indexOf('OTROS')>=0&&VEND_MAIN.indexOf(v)<0;
+  return f.indexOf(v)>=0;
 }
 function syncVendBtns(){
   document.querySelectorAll('.vfb').forEach(function(b){b.classList.toggle('active',vflt.indexOf(b.getAttribute('data-v'))>=0);});
@@ -2069,7 +2101,26 @@ function toggleLateSection(){
   card.style.display=open?'none':'block';
   chev.style.transform=open?'rotate(0deg)':'rotate(180deg)';
   if(label)label.textContent=open?'Ver detalle':'Ocultar';
+  vcSync();
   if(!open)revealCard(card);
+}
+function vcSync(){
+  var lo=document.getElementById('loCard'),cl=document.getElementById('clBar'),vc=document.getElementById('vcBar');
+  if(!vc){
+    if(!cl||!lo)return;
+    vc=cl.cloneNode(true);vc.id='vcBar';vc.setAttribute('onclick','toggleLateSection()');vc.removeAttribute('onmouseenter');vc.removeAttribute('onmouseleave');
+    vc.querySelector('.sum-ttl').textContent='\u00d3rdenes vencidas';vc.querySelector('.sum-ttl').removeAttribute('data-sectip');
+    vc.querySelector('#cc').id='vcc';vc.querySelector('#clBadgesWrap').id='vcW';vc.querySelector('#clBadges').id='vcB';
+    var lb=vc.querySelector('#clLabel'),ch=vc.querySelector('#clChevron');if(lb)lb.id='vcLabel';if(ch)ch.id='vcChevron';
+    var tv=document.querySelector('#secRow>.st.t-venc');lo.parentNode.insertBefore(vc,tv||lo);
+  }
+  var lc=document.getElementById('lcCount'),lb2=document.getElementById('lcBadges');
+  var t=lc?lc.textContent.replace(/^\s*-\s*/,''):'';
+  vc.querySelector('#vcc').textContent=t?' - '+t:'';
+  vc.querySelector('#vcB').innerHTML=lb2?lb2.innerHTML:'';
+  var open=lo.style.display!=='none';
+  var l=document.getElementById('vcLabel'),c=document.getElementById('vcChevron');
+  if(l)l.textContent=open?'Ocultar':'Ver detalle';if(c)c.style.transform=open?'rotate(180deg)':'rotate(0deg)';
 }
 var _secDefault=false;
 function cerrarSeccion(cardId,chevId,labelId){
@@ -2095,7 +2146,7 @@ function syncChevrons(){
   });
 }
 function layoutPanels(){
-  syncChevrons();
+  syncChevrons();try{vcSync();}catch(e){}
   var g=document.getElementById('secRow');if(!g)return;
   var lo=document.getElementById('loCard'),rp=document.getElementById('rpCard');
   [lo,rp].forEach(function(c){if(!c)return;c.classList.remove('pair-l','pair-r');c.style.gridColumn='';c.style.marginRight='';});
@@ -2748,8 +2799,12 @@ function renderSemana(T){
   renderWeekGantt(WS,T);
   }
   var src=activeData().filter(function(d){return enVentana(d,T);});
+  var _vxOt=vflt.indexOf('OTROS')>=0;
+  if(_vxOt&&!document.documentElement.classList.contains('vx-otros'))cerrarSeccion('loCard','lcChevron','lcLabel');
+  document.documentElement.classList.toggle('vx-otros',_vxOt);
+  var srcL=src;
   var seen1={};
-  var late=src.filter(function(d){
+  var late=srcL.filter(function(d){
     var p=pd(d.Fprod||d.FProm);
     if(!p||p>=T)return false;
     if(seen1[d.OP])return false;
@@ -2800,6 +2855,7 @@ function renderSemana(T){
   }
   if(lcBadges)lcBadges='<span style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap">'+lcBadges+'</span>';
   document.getElementById('lcBadges').innerHTML=lcBadges;
+  vcSync();
   var rpBadges='';
   if(warnGroups.length){
     rpBadges+='<span style="display:flex;align-items:center;gap:6px;background:#fdf1e8;border-radius:8px;padding:4px 8px;flex-shrink:0;color:var(--warn)" title="Reprogramadas">'+catIconReprog+'<span style="display:flex;align-items:center;gap:16px;color:var(--text)">'+warnGroups.map(renderIconGroup).join('')+'</span></span>';
@@ -2925,7 +2981,7 @@ function renderSemana(T){
     }
     _SRCH_SEC.forEach(function(c){var e=document.getElementById(c[0]);if(e&&e.querySelector('.late-card')){abrirSeccion(c[0],c[1],c[2]);}});};
   // Al abrir el panel: si hay vencidas se muestran ampliadas; si no, y hay reprogramadas, estas. Despues manda el usuario.
-    if(!_secDefault){_secDefault=true;cerrarSeccion('loCard','lcChevron','lcLabel');cerrarSeccion('rpCard','rpChevron','rpLabel');cerrarSeccion('skCard','skChevron','skLabel');abrirSeccion('hoyCard','tdChevron','tdLabel');if(vflt.length){if(late.length>0)abrirSeccion('loCard','lcChevron','lcLabel');if(mnetWarn.length>0)abrirSeccion('rpCard','rpChevron','rpLabel');}}
+    if(!_secDefault){_secDefault=true;cerrarSeccion('loCard','lcChevron','lcLabel');cerrarSeccion('rpCard','rpChevron','rpLabel');cerrarSeccion('skCard','skChevron','skLabel');abrirSeccion('hoyCard','tdChevron','tdLabel');if(vflt.length){if(late.length>0&&!_vxOt)abrirSeccion('loCard','lcChevron','lcLabel');if(mnetWarn.length>0)abrirSeccion('rpCard','rpChevron','rpLabel');}}
   layoutPanels();
   var bizD=0,bizCur=new Date(T);
   while(bizD<5){bizCur.setDate(bizCur.getDate()-1);var dow=bizCur.getDay();if(dow!==0&&dow!==6)bizD++;}
